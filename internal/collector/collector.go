@@ -309,7 +309,7 @@ func (c *Collector) runEvents(ctx context.Context, out chan<- model.Item) {
 
 func degraded(state string) bool {
 	switch state {
-	case "down", "out", "out_of_quorum", "health_err", "unknown", "unreachable":
+	case "down", "out", "out_of_quorum", "health_warn", "health_err", "unknown", "unreachable":
 		return true
 	}
 	return false
