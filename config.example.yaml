@@ -1,0 +1,41 @@
+name: production-ceph
+
+ceph:
+  url: https://ceph-mgr.example.com:8443
+  username: "$CEPH_USERNAME"
+  password: "$CEPH_PASSWORD"
+  insecure_skip_verify: false
+  timeout_seconds: 15
+
+collect:
+  inventory:
+    enabled: true
+    interval_seconds: 300
+  metrics:
+    enabled: true
+    interval_seconds: 60
+  events:
+    enabled: true
+    interval_seconds: 60
+
+outputs:
+  uptriva:
+    enabled: false
+    endpoint: https://api.uptriva.com
+    token: "$UPTRIVA_TOKEN"
+  webhook:
+    enabled: false
+    url: ""
+    headers:
+      Authorization: "Bearer $WEBHOOK_TOKEN"
+  prometheus:
+    enabled: true
+    listen: ":9100"
+
+batch:
+  size: 200
+  flush_seconds: 10
+
+update:
+  enabled: true
+  interval_hours: 6

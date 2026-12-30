@@ -1,0 +1,17 @@
+[Unit]
+Description=Uptriva Ceph Connector
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ceph-connector
+ExecStart=/opt/ceph-connector/ceph-connector -config /etc/ceph-connector/config.yaml
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+ProtectHome=true
+ReadWritePaths=/opt/ceph-connector
+
+[Install]
+WantedBy=multi-user.target

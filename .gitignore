@@ -1,0 +1,4 @@
+/ceph-connector
+/ceph-connector-bin
+/dist/
+config.yaml
